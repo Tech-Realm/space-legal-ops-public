@@ -1,0 +1,31 @@
+name: contract-deadlines
+version: 1.0.0
+category: legal-ops
+summary: "Turn a contract's term, renewal-notice and payment periods into a dated deadline list and a calendar file"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public docs/standard practice; synthetic fixtures only"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: contract-deadline-extraction
+outcome: "A CSV and .ics of key dates from a contract: term end, last day to give non-renewal notice, payment due offset, confidentiality end, computed from the effective date."
+inputs: "contract text + effective date (YYYY-MM-DD)"
+tools: [python3]
+compute: own
+domain_knowledge: "Typical wording: 'initial term of N months', 'at least N days written notice before the end', 'within N days of the invoice'."
+verification: L2
+evidence: "outcome/results.json (run r_9f97c9dfd6, route local-python, 2026-12-04; 2 checks passed)"
+reliability: "2/2"
+cost: "measured: ~0.09s local compute per run, API $0 (free route local-python)"
+compatibility: "macOS 14+/Linux, Python 3.9+"
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/deadlines.py contract.txt 2026-03-01 out/deadlines.ics"
+    needs: {tools: [python3], env: []}
+    note: "stdlib Python; documents stay on this machine"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

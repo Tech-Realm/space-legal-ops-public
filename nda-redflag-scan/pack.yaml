@@ -1,0 +1,31 @@
+name: nda-redflag-scan
+version: 1.0.0
+category: legal-ops
+summary: "Flag common NDA red flags (perpetual term, non-solicit, IP/feedback assignment, everything-is-confidential) before signing"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public docs/standard practice; synthetic fixtures only"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: nda-review-checklist
+outcome: "A list of flagged NDA clauses with why each matters and a typical counter-position, plus checks for missing standard carve-outs."
+inputs: "NDA as plain text"
+tools: [python3]
+compute: own
+domain_knowledge: "NDA review checklist: term, definition scope, standard exclusions (public, already known, independently developed, third party), residuals, non-solicit, IP assignment, one-sidedness."
+verification: L2
+evidence: "outcome/results.json (run r_b72caa7f02, route local-python, 2026-12-04; 1 checks passed)"
+reliability: "2/2"
+cost: "measured: ~0.04s local compute per run, API $0 (free route local-python)"
+compatibility: "macOS 14+/Linux, Python 3.9+"
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/nda_scan.py nda.txt"
+    needs: {tools: [python3], env: []}
+    note: "stdlib Python; documents stay on this machine"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

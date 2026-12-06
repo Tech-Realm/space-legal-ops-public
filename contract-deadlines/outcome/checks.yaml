@@ -1,0 +1,9 @@
+checks:
+  - name: dates
+    run: "python3 code/deadlines.py outcome/fixtures/msa.txt 2026-03-01 out/d.ics | cut -d, -f1,2 | tr '\\n' ';'"
+    expect_stdout: "payment_terms=net 45;term_end,2027-03-01;non_renewal_notice_deadline,2026-12-31;"
+  - name: ics-valid
+    run: "python3 code/deadlines.py outcome/fixtures/msa.txt 2026-03-01 out/d.ics >/dev/null && grep -c BEGIN:VEVENT out/d.ics"
+    expect_stdout: "2"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

@@ -1,0 +1,6 @@
+checks:
+  - name: flags
+    run: "python3 code/nda_scan.py outcome/fixtures/nda.txt"
+    expect_regex: "perpetual[\\s\\S]*non-solicit[\\s\\S]*IP / feedback[\\s\\S]*flags=4 missing_exclusions=4"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

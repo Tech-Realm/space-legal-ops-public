@@ -1,0 +1,9 @@
+id: legal-ops-public
+title: "Legal ops (public packs)"
+category: business
+category_title: "Business"
+visibility: public-approved
+owner: waleed
+description: "Public packs from the legal-ops space: 6 complete public packs."
+license: MIT
+env: []

@@ -1,0 +1,6 @@
+checks:
+  - name: undefined-terms
+    run: "python3 code/terms.py outcome/fixtures/msa.txt"
+    expect_regex: "undefined_used=Confidential Information,Licensor\\n"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

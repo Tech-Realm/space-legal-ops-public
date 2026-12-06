@@ -1,0 +1,31 @@
+name: contract-redline-compare
+version: 1.0.0
+category: legal-ops
+summary: "Produce a redline (HTML with insertions and deletions) and a change summary between two versions of a contract"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public docs/standard practice; synthetic fixtures only"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: document-compare-redline
+outcome: "An HTML redline (deleted text struck in red, inserted text underlined in green) plus a list of changed clauses, from two plain-text versions of a document."
+inputs: "two .txt versions (export from Word/PDF first, e.g. `pdftotext -layout`)"
+tools: [python3]
+compute: own
+domain_knowledge: "Word-level diff (difflib SequenceMatcher) grouped by numbered clause; the usual redline convention."
+verification: L2
+evidence: "outcome/results.json (run r_bddf0b94fe, route local-python, 2026-12-04; 2 checks passed)"
+reliability: "2/2"
+cost: "measured: ~0.11s local compute per run, API $0 (free route local-python)"
+compatibility: "macOS 14+/Linux, Python 3.9+"
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/redline.py old.txt new.txt out/redline.html"
+    needs: {tools: [python3], env: []}
+    note: "stdlib Python; documents stay on this machine"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

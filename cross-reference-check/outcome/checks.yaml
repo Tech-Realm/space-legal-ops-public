@@ -1,0 +1,6 @@
+checks:
+  - name: broken-refs
+    run: "python3 code/xref.py outcome/fixtures/msa.txt --schedules 1,2 | tr '\\n' ';'"
+    expect_stdout: "BROKEN Section 2.4;BROKEN Section 9.1;broken=2;"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

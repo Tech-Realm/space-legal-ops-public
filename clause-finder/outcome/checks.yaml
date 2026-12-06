@@ -1,0 +1,6 @@
+checks:
+  - name: found-and-missing
+    run: "python3 code/clauses.py outcome/fixtures/msa.txt"
+    expect_regex: "MISSING dispute-resolution[\\s\\S]*MISSING force-majeure[\\s\\S]*MISSING data-protection[\\s\\S]*found=9 missing=3"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

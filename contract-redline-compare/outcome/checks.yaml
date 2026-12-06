@@ -1,0 +1,9 @@
+checks:
+  - name: clause-summary
+    run: "python3 code/redline.py outcome/fixtures/v1.txt outcome/fixtures/v2.txt out/redline.html | tr '\\n' ';'"
+    expect_stdout: "CHANGED 3.1;CHANGED 4.1;CHANGED 7.1;ADDED 7.2;changed_clauses=4;"
+  - name: html-marks
+    run: "python3 code/redline.py outcome/fixtures/v1.txt outcome/fixtures/v2.txt out/redline.html >/dev/null && grep -c '<del' out/redline.html"
+    expect_regex: "^[1-9]"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."
