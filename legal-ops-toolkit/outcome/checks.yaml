@@ -1,0 +1,9 @@
+checks:
+  - {"name": "clause-finder.found-and-missing", "run": "cd tools/clause-finder && { python3 code/clauses.py outcome/fixtures/msa.txt ; }", "expect_regex": "MISSING dispute-resolution[\\s\\S]*MISSING force-majeure[\\s\\S]*MISSING data-protection[\\s\\S]*found=9 missing=3"}
+  - {"name": "contract-deadlines.dates", "run": "cd tools/contract-deadlines && { python3 code/deadlines.py outcome/fixtures/msa.txt 2026-03-01 out/d.ics | cut -d, -f1,2 | tr '\\n' ';' ; }", "expect_stdout": "payment_terms=net 45;term_end,2027-03-01;non_renewal_notice_deadline,2026-12-31;"}
+  - {"name": "contract-deadlines.ics-valid", "run": "cd tools/contract-deadlines && { python3 code/deadlines.py outcome/fixtures/msa.txt 2026-03-01 out/d.ics >/dev/null && grep -c BEGIN:VEVENT out/d.ics ; }", "expect_stdout": "2"}
+  - {"name": "cross-reference-check.broken-refs", "run": "cd tools/cross-reference-check && { python3 code/xref.py outcome/fixtures/msa.txt --schedules 1,2 | tr '\\n' ';' ; }", "expect_stdout": "BROKEN Section 2.4;BROKEN Section 9.1;broken=2;"}
+  - {"name": "defined-terms-check.undefined-terms", "run": "cd tools/defined-terms-check && { python3 code/terms.py outcome/fixtures/msa.txt ; }", "expect_regex": "undefined_used=Confidential Information,Licensor\\n"}
+  - {"name": "nda-redflag-scan.flags", "run": "cd tools/nda-redflag-scan && { python3 code/nda_scan.py outcome/fixtures/nda.txt ; }", "expect_regex": "perpetual[\\s\\S]*non-solicit[\\s\\S]*IP / feedback[\\s\\S]*flags=4 missing_exclusions=4"}
+rubric:
+  - "Each tool's result is correct on a file of your own."
